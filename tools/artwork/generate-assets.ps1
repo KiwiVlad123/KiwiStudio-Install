@@ -1,6 +1,6 @@
-﻿param([string]$OutputName = 'KiwiStudio.exe')
+﻿
 $ErrorActionPreference = 'Stop'
-$root = $PSScriptRoot
+$root = Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) 'src/KiwiStudio/Assets'
 Add-Type -AssemblyName System.Drawing
 $bitmap = New-Object Drawing.Bitmap(256,256)
 $g = [Drawing.Graphics]::FromImage($bitmap)
@@ -49,24 +49,5 @@ $writer.Write([byte]0); $writer.Write([byte]0); $writer.Write([byte]0); $writer.
 $writer.Write([uint16]1); $writer.Write([uint16]32)
 $writer.Write([uint32]$image.Length); $writer.Write([uint32]22); $writer.Write($image)
 $writer.Dispose()
-Add-Type -Path (Join-Path $root 'Artwork.cs') -ReferencedAssemblies 'System.Drawing.dll'
+Add-Type -Path (Join-Path $PSScriptRoot 'Artwork.cs') -ReferencedAssemblies 'System.Drawing.dll'
 [LauncherArtwork]::Save((Join-Path $root 'hero.png'))
-$fx = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319'
-$compiler = Join-Path $fx 'csc.exe'
-$references = @('System.dll','System.Core.dll','System.Xaml.dll','WindowsBase.dll','PresentationCore.dll',
-    'PresentationFramework.dll','System.Net.Http.dll','System.Web.Extensions.dll','System.Security.dll',
-    'System.IO.Compression.dll','System.IO.Compression.FileSystem.dll','System.Windows.Forms.dll',
-    'System.Drawing.dll','System.Management.dll')
-$argsList = @('/nologo','/target:winexe','/optimize+','/codepage:65001',("/win32icon:"+$ico),
-    ("/out:"+(Join-Path $root $OutputName)))
-foreach ($ref in $references) {
-    $path = Join-Path $fx $ref
-    if (-not (Test-Path -LiteralPath $path)) { $path = Join-Path (Join-Path $fx 'WPF') $ref }
-    $argsList += ("/reference:"+$path)
-}
-foreach ($name in @('window.xaml','details.xaml','link.xaml','logo.png','hero.png')) {
-    $argsList += ("/resource:"+(Join-Path $root $name)+",KiwiStudio."+$name)
-}
-foreach ($source in @('Core.cs','RowModel.cs','Program.cs')) { $argsList += (Join-Path $root $source) }
-& $compiler @argsList
-if ($LASTEXITCODE -ne 0) { throw 'Compilation failed' }

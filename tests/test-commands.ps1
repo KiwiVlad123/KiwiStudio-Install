@@ -1,10 +1,11 @@
+﻿$project = Join-Path (Split-Path $PSScriptRoot -Parent) 'src/KiwiStudio'
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName PresentationFramework,PresentationCore,WindowsBase,System.Xaml
 $fx = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319'
-Add-Type -Path (Join-Path $PSScriptRoot 'RowModel.cs') -ReferencedAssemblies @(
+Add-Type -Path (Join-Path $project 'UI/RowModel.cs') -ReferencedAssemblies @(
     "$fx\System.dll", "$fx\WPF\WindowsBase.dll", "$fx\WPF\PresentationCore.dll"
 )
-$reader = [Xml.XmlReader]::Create((Join-Path $PSScriptRoot 'window.xaml'))
+$reader = [Xml.XmlReader]::Create((Join-Path $project 'UI/window.xaml'))
 try { $window = [Windows.Markup.XamlReader]::Load($reader) } finally { $reader.Dispose() }
 $row = New-Object DownloadRow
 $row.Key = 'test-id'
@@ -34,7 +35,7 @@ foreach ($button in $buttons) {
 }
 if ($script:seen.Count -ne 4) { throw ('Expected four commands, got ' + $script:seen.Count) }
 'Commands tested: ' + ($script:seen -join ', ')
-$reader = [Xml.XmlReader]::Create((Join-Path $PSScriptRoot 'details.xaml'))
+$reader = [Xml.XmlReader]::Create((Join-Path $project 'UI/details.xaml'))
 try {
     $details = [Windows.Markup.XamlReader]::Load($reader)
     if (-not $details.FindName('detailText')) { throw 'Missing details control' }

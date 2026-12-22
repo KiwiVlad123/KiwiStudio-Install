@@ -224,17 +224,21 @@ public sealed class MainWindow
     }
     private string ChooseInstallFolder(string initial) {
         var dialog = new Window { Title = "Папка установки", Width = 570, Height = 210, ResizeMode = ResizeMode.NoResize,
-            Owner = window, WindowStartupLocation = WindowStartupLocation.CenterOwner, Background = Brush("#1C251F"),
+            Owner = window, WindowStartupLocation = WindowStartupLocation.CenterOwner, Background = Brush("#1B182A"),
             Foreground = Brushes.White, FontFamily = new FontFamily("Segoe UI") };
         var panel = new StackPanel { Margin = new Thickness(20) }; dialog.Content = panel;
         panel.Children.Add(new TextBlock { Text = "Куда установить содержимое ZIP?", FontSize = 18, Margin = new Thickness(0,0,0,8) });
         var field = new TextBox { Text = initial, Padding = new Thickness(8), FontSize = 14 };
+        field.Style = (Style)window.FindResource("Field");
         panel.Children.Add(field);
         var actions = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0,14,0,0) };
         panel.Children.Add(actions);
         var browse = new Button { Content = "Обзор", Padding = new Thickness(12,6,12,6), Margin = new Thickness(0,0,8,0) };
         var ok = new Button { Content = "Выбрать", Padding = new Thickness(12,6,12,6), Margin = new Thickness(0,0,8,0) };
         var cancel = new Button { Content = "Отмена", Padding = new Thickness(12,6,12,6) };
+        browse.Style = cancel.Style = (Style)window.FindResource("ActionButton");
+        ok.Style = (Style)window.FindResource("PrimaryButton");
+        dialog.SourceInitialized += delegate { WindowAppearance.DarkTitle(new WindowInteropHelper(dialog).Handle); };
         actions.Children.Add(browse); actions.Children.Add(ok); actions.Children.Add(cancel);
         string result = null;
         browse.Click += delegate {
@@ -462,6 +466,9 @@ public sealed class MainWindow
             if (Store.Running(key)) return;
             var prompt = Program.Load("link.xaml"); prompt.Owner=dialog; prompt.Title="KiwiStudio · Новая ссылка";
             var field = (TextBox)prompt.FindName("linkField");
+            field.Style = (Style)window.FindResource("Field");
+            ((Button)prompt.FindName("cancelLink")).Style = (Style)window.FindResource("ActionButton");
+            ((Button)prompt.FindName("saveLink")).Style = (Style)window.FindResource("PrimaryButton");
             ((Button)prompt.FindName("cancelLink")).Click += delegate { prompt.Close(); };
             ((Button)prompt.FindName("saveLink")).Click += delegate {
                 Uri uri;

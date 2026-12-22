@@ -1,12 +1,13 @@
-﻿$ErrorActionPreference = 'Stop'
+﻿$project = Join-Path (Split-Path $PSScriptRoot -Parent) 'src/KiwiStudio'
+$ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName PresentationFramework,PresentationCore,WindowsBase,System.Xaml
-$reader = [Xml.XmlReader]::Create((Join-Path $PSScriptRoot 'window.xaml'))
+$reader = [Xml.XmlReader]::Create((Join-Path $project 'UI/window.xaml'))
 try { $window = [Windows.Markup.XamlReader]::Load($reader) } finally { $reader.Dispose() }
 function Load-PreviewImage([string]$Name) {
     $image = New-Object Windows.Media.Imaging.BitmapImage
     $image.BeginInit()
     $image.CacheOption = [Windows.Media.Imaging.BitmapCacheOption]::OnLoad
-    $image.UriSource = New-Object Uri((Join-Path $PSScriptRoot $Name))
+    $image.UriSource = New-Object Uri((Join-Path $project ('Assets/' + $Name)))
     $image.EndInit()
     $image.Freeze()
     return $image
@@ -24,7 +25,7 @@ $window.FindName('emptyPanel').Visibility = 'Collapsed'
 $window.FindName('navOwn').Background = [Windows.Media.BrushConverter]::new().ConvertFromString('#49316B')
 $window.FindName('navOwn').BorderBrush = [Windows.Media.BrushConverter]::new().ConvertFromString('#B68AFF')
 $window.FindName('navOwn').Foreground = [Windows.Media.Brushes]::White
-Add-Type -Path (Join-Path $PSScriptRoot 'RowModel.cs') -ReferencedAssemblies @(
+Add-Type -Path (Join-Path $project 'UI/RowModel.cs') -ReferencedAssemblies @(
     'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\System.dll',
     'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\WPF\WindowsBase.dll',
     'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\WPF\PresentationCore.dll'
@@ -42,19 +43,19 @@ $r2.Metrics = '3,1 ГиБ / 10,0 ГиБ · 31,0%'; $r2.CanResume = $true; $r2.Ca
 $rows.Add($r2)
 $window.FindName('cards').ItemsSource = $rows
 $content = $window.Content
-$size = New-Object Windows.Size(1140,770)
+$size = New-Object Windows.Size(1140,900)
 $content.Measure($size)
-$content.Arrange((New-Object Windows.Rect(0,0,1140,770)))
+$content.Arrange((New-Object Windows.Rect(0,0,1140,900)))
 $content.UpdateLayout()
 $frame = New-Object Windows.Threading.DispatcherFrame
 [void][Windows.Threading.Dispatcher]::CurrentDispatcher.BeginInvoke(
     [Windows.Threading.DispatcherPriority]::ApplicationIdle, [Action]{ $frame.Continue = $false })
 [Windows.Threading.Dispatcher]::PushFrame($frame)
 $content.UpdateLayout()
-$render = New-Object Windows.Media.Imaging.RenderTargetBitmap(1140,770,96,96,[Windows.Media.PixelFormats]::Pbgra32)
+$render = New-Object Windows.Media.Imaging.RenderTargetBitmap(1140,900,96,96,[Windows.Media.PixelFormats]::Pbgra32)
 $render.Render($content)
 $encoder = New-Object Windows.Media.Imaging.PngBitmapEncoder
 $encoder.Frames.Add([Windows.Media.Imaging.BitmapFrame]::Create($render))
-$stream = [IO.File]::Create((Join-Path $PSScriptRoot 'preview.png'))
+$stream = [IO.File]::Create((Join-Path (Split-Path $PSScriptRoot -Parent) 'docs/images/preview.png'))
 try { $encoder.Save($stream) } finally { $stream.Dispose() }
 'Preview rendered'

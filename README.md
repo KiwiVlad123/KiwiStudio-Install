@@ -1,62 +1,67 @@
 <div align="center">
 
-<img src="./logo.png" width="96" alt="Логотип KiwiStudio">
+<img src="src/KiwiStudio/Assets/logo.png" width="100" alt="Логотип KiwiStudio">
 
 # KiwiStudio
 
-**Портативный менеджер загрузок и установки ZIP-архивов для Windows**
+**Центр загрузок и установки ZIP-архивов для Windows**
 
-[⬇ Скачать KiwiStudio 6.0](https://github.com/KiwiVlad123/KiwiStudio-Install/releases/latest) · [Возможности](#возможности) · [Сборка](#сборка-из-исходников)
+<a href="https://github.com/KiwiVlad123/KiwiStudio-Install/releases/latest"><img src="https://img.shields.io/github/v/release/KiwiVlad123/KiwiStudio-Install?style=for-the-badge&color=805ad5&label=Release" alt="Последний релиз"></a>
+<img src="https://img.shields.io/badge/Windows-WPF-5278c7?style=for-the-badge" alt="Windows WPF">
+<img src="https://img.shields.io/badge/.NET_Framework-4.8-7954b8?style=for-the-badge" alt=".NET Framework 4.8">
 
-<img src="preview.png" width="850" alt="Предпросмотр интерфейса KiwiStudio">
+[Скачать EXE](https://github.com/KiwiVlad123/KiwiStudio-Install/releases/latest) · [Возможности](#возможности) · [Сборка](#сборка) · [Архитектура](docs/architecture.md)
 
-*Предпросмотр интерфейса с демонстрационными данными.*
+<img src="docs/images/preview.png" width="900" alt="Предпросмотр интерфейса KiwiStudio">
+
+*Предпросмотр с демонстрационными данными.*
 
 </div>
 
 ## Возможности
 
-- Загрузка файлов по HTTP и HTTPS с выбором папки сохранения.
-- Пауза, остановка и продолжение загрузки с сохранением частичного файла.
-- Прогресс, скорость, оставшееся время и история загрузок.
-- Распаковка ZIP в выбранную папку установки.
+- Загрузка файлов по HTTP и HTTPS с выбором пути сохранения.
+- Пауза, остановка и продолжение с сохранением частичного файла.
+- Прогресс, скорость, оставшееся время и история задач.
+- Распаковка ZIP в выбранную папку.
 - Просмотр обнаруженных сторонних загрузок.
-- Фоновые процессы загрузки продолжают работу при закрытии окна.
+- Фоновые процессы загрузки могут работать после закрытия окна.
 
-## Скачать и запустить
+## Установка
 
 1. Откройте [последний релиз](https://github.com/KiwiVlad123/KiwiStudio-Install/releases/latest).
-2. В разделе **Assets** скачайте `KiwiStudio-v6.exe`.
-3. Запустите файл на Windows с установленным .NET Framework 4.8 или новее.
+2. Скачайте EXE из раздела **Assets**.
+3. Запустите EXE на Windows с .NET Framework 4.8 или новее.
 
-Приложение распространяется одним EXE. Файл не имеет цифровой подписи. Продолжение загрузки зависит от поддержки HTTP Range сервером.
+EXE распространяется одним файлом и не имеет цифровой подписи. Продолжение загрузки зависит от поддержки HTTP Range сервером.
 
-## Сборка из исходников
+## Сборка
 
-Требуются Windows, PowerShell и .NET Framework с компонентами WPF и компилятором C#.
-
-```powershell
-.\build.ps1
-```
-
-Скрипт создаёт `KiwiStudio.exe` в корне проекта. Имя результата можно изменить параметром `-OutputName`.
-
-## Структура проекта
-
-| Файлы | Назначение |
-| --- | --- |
-| `Program.cs`, `RowModel.cs` | Интерфейс и модель отображения |
-| `Core.cs` | Загрузки, состояние и распаковка |
-| `window.xaml`, `details.xaml`, `link.xaml` | Разметка окон |
-| `Artwork.cs`, `logo.png`, `hero.png`, `logo.ico` | Графика и иконка |
-| `build.ps1` | Сборка приложения |
-| `test-commands.ps1` | Проверка команд интерфейса |
-| `render-preview.ps1`, `preview.png` | Создание и изображение предпросмотра |
-
-## Проверка интерфейса
+Для сборки нужны Windows, PowerShell и .NET Framework с WPF и компилятором C#.
 
 ```powershell
-.\test-commands.ps1
+.\scripts\build.ps1
+.\tests\test-commands.ps1
 ```
 
-Адреса загрузок сохраняются с защитой Windows DPAPI для текущего пользователя. Используйте ссылки из доверенных источников и проверяйте скачанные файлы.
+Результат появится в `artifacts/KiwiStudio.exe`. Для работы в Visual Studio откройте [KiwiStudio.sln](KiwiStudio.sln). Сборка из исходников может содержать изменения, ещё не вошедшие в опубликованный релиз.
+
+## Структура
+
+```text
+KiwiStudio-Install/
+├── src/KiwiStudio/
+│   ├── Core/           # Загрузки и распаковка
+│   ├── UI/             # Окна, разметка и модели
+│   ├── Assets/         # Логотип и графика
+│   └── KiwiStudio.csproj
+├── scripts/            # Сборка и предпросмотр
+├── tests/              # Проверки интерфейса
+├── tools/artwork/      # Генератор графики
+├── docs/               # Изображения и архитектура
+└── KiwiStudio.sln
+```
+
+## Безопасность
+
+Адреса загрузок защищены Windows DPAPI для текущего пользователя. Скачивайте файлы из доверенных источников и проверяйте их перед запуском.

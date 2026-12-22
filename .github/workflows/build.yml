@@ -1,0 +1,23 @@
+name: Build and check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build application
+        shell: powershell
+        run: .\scripts\build.ps1
+      - name: Check interface commands
+        shell: powershell
+        run: .\tests\test-commands.ps1
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: KiwiStudio-Windows
+          path: artifacts/KiwiStudio.exe
