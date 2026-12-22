@@ -1,0 +1,43 @@
+      <Border x:Name="newPanel" Grid.Row="1" CornerRadius="18" BorderThickness="1"
+              BorderBrush="#48365E" Background="#1A1728" Margin="0,0,0,16">
+        <StackPanel>
+          <Grid Height="150" ClipToBounds="True">
+            <Image x:Name="heroArt" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <Border IsHitTestVisible="False">
+              <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                  <GradientStop Color="#FF211631" Offset="0"/><GradientStop Color="#DD211631" Offset=".36"/>
+                  <GradientStop Color="#00211631" Offset=".68"/>
+                </LinearGradientBrush>
+              </Border.Background>
+            </Border>
+            <StackPanel Margin="22,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left" MaxWidth="340">
+              <Border Background="#392653" BorderBrush="#694694" BorderThickness="1" CornerRadius="10"
+                      Padding="9,3" HorizontalAlignment="Left" Margin="0,0,0,8">
+                <TextBlock Text="НОВАЯ ЗАДАЧА" FontSize="10" FontWeight="SemiBold" Foreground="#D8BBFF"/>
+              </Border>
+              <TextBlock Text="Скачать файл" FontSize="30" FontWeight="SemiBold" Foreground="#FAF5FF"/>
+              <TextBlock Text="Вставьте прямую ссылку и выберите путь сохранения." FontSize="13"
+                         Foreground="#CDC1E3" TextWrapping="Wrap" Margin="0,4,0,0"/>
+            </StackPanel>
+          </Grid>
+          <Border Background="#1B1729" BorderBrush="#392A4E" BorderThickness="0,1,0,0" Padding="17,14">
+            <StackPanel>
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <Grid>
+                  <TextBox x:Name="urlBox" Style="{StaticResource Field}" ToolTip="Прямая ссылка HTTP или HTTPS"/>
+                  <TextBlock Text="https://…" Foreground="#8F83A6" Margin="13,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
+                    <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/>
+                      <Style.Triggers><DataTrigger Binding="{Binding Text.Length, ElementName=urlBox}" Value="0"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+                    </Style></TextBlock.Style>
+                  </TextBlock>
+                </Grid>
+                <Button x:Name="pasteButton" Grid.Column="1" Style="{StaticResource ActionButton}" Content="Вставить" Margin="8,0,0,0"/>
+                <Button x:Name="addButton" Grid.Column="2" Style="{StaticResource PrimaryButton}" Content="Выбрать путь" Margin="8,0,0,0"/>
+              </Grid>
+              <CheckBox x:Name="extractZip" Style="{StaticResource CheckStyle}" Content="Распаковать ZIP в папку игры после загрузки" Margin="1,12,0,0"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Border>

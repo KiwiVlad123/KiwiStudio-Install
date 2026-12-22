@@ -1,0 +1,15 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Изменить ссылку" Width="510" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" Background="#1C1F29" Foreground="#F1F3FA" FontFamily="Segoe UI">
+  <StackPanel Margin="22">
+    <TextBlock Text="Новая ссылка" FontSize="20" FontWeight="SemiBold"/>
+    <TextBlock Text="Укажите ссылку на тот же файл. Продолжение зависит от поддержки HTTP Range сервером."
+               TextWrapping="Wrap" Foreground="#B9BED0" Margin="0,6,0,12"/>
+    <TextBox x:Name="linkField" Background="#151720" Foreground="#F1F3FA" BorderBrush="#363B4C" Padding="9"/>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+      <Button x:Name="cancelLink" Content="Отмена" Padding="12,6" Margin="0,0,8,0"/>
+      <Button x:Name="saveLink" Content="Сохранить" Padding="12,6"/>
+    </StackPanel>
+  </StackPanel>
+</Window>

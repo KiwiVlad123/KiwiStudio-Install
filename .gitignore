@@ -1,0 +1,7 @@
+*.exe
+*.pdb
+*.tmp
+*.part
+.vs/
+bin/
+obj/
